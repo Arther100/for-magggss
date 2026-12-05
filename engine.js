@@ -2,7 +2,7 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const params = new URLSearchParams(location.search);
-  const KEY = 'magggss-journey-v1';
+  const KEY = 'magggss-journey-v2'; // v2: all progress reset on 5 Dec
   const worlds = [];
   let store = load();
   let current = null, cleanup = [], hintIdx = 0, player = null, musicOn = true, ytReady = null;
@@ -70,9 +70,12 @@
       const left = (i * 37 + 5) % 100, dur = (isThing ? 13 : 9) + (i * 5) % 9, delay = -((i * 3.1) % dur), drift = ((i % 5) - 2) * 18;
       const art = isThing ? THINGS[Math.floor(i / 2) % THINGS.length] : heart(HC[i % HC.length]);
       const op = isThing ? 0.75 : 0.35 + (i % 4) * 0.15;
-      const y = (i * 47 + 13) % 94; // resting height when the phone has animations turned off
-      if (art === 'NAME') return `<div class="heart floatname" style="left:${Math.min(left, 72)}%;font-size:${Math.round(size * 0.6)}px;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;--y:${y}%">Magggss</div>`;
-      return `<div class="heart" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;--y:${y}%;opacity:${op}">${art}</div>`;
+      const y = Math.round(((i * 0.381966 + 0.07) % 1) * 92); // resting height when Reduce Motion is on (golden-ratio spread, never repeats a row)
+      // each floater gets its own speed and starting point; the page moves it (see floatLoop)
+      const phase = ((i * 0.618) % 1).toFixed(3);
+      const data = `data-dur="${dur}" data-phase="${phase}" data-drift="${drift}"`;
+      if (art === 'NAME') return `<div class="heart floatname" ${data} style="left:${Math.min(left, 72)}%;font-size:${Math.round(size * 0.6)}px;--y:${y}%">Magggss</div>`;
+      return `<div class="heart" ${data} style="left:${left}%;width:${size}px;height:${size}px;--y:${y}%;--op:${op}">${art}</div>`;
     }).join('');
     const hearts = floaters;
     $('#map').innerHTML = `<div class="hearts" aria-hidden="true">${hearts}</div><div class="map-in">
@@ -139,6 +142,26 @@
     } else $('#cd-next').textContent = '';
   }
   setInterval(() => { if (!$('#map').classList.contains('hidden')) tickClock(); }, 1000);
+
+  /* Floating pictures, moved by the page itself every frame (F-02).
+     Position comes from the clock and each item's own phase, so they never line up,
+     whatever the browser does with CSS animation delays. */
+  const stillMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function floatLoop(ts) {
+    const map = $('#map');
+    if (!map.classList.contains('hidden') && !stillMotion) {
+      const H = window.innerHeight + 180, t = ts / 1000;
+      map.querySelectorAll('.heart').forEach(el => {
+        const dur = +el.dataset.dur, ph = +el.dataset.phase, dr = +el.dataset.drift;
+        const p = (t / dur + ph) % 1, w = Math.sin(p * Math.PI * 2);
+        const fade = p < 0.08 ? p / 0.08 : p > 0.85 ? (1 - p) / 0.15 : 1;
+        el.style.transform = `translate3d(${(dr * w).toFixed(1)}px,${(-p * H).toFixed(1)}px,0) rotate(${(w * 8).toFixed(1)}deg)`;
+        el.style.opacity = (fade * (+(el.style.getPropertyValue('--op')) || 0.85)).toFixed(2);
+      });
+    }
+    requestAnimationFrame(floatLoop);
+  }
+  requestAnimationFrame(floatLoop);
 
   /* ---------- world ---------- */
   function themeVars(t) {
