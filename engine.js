@@ -38,10 +38,29 @@
         <span class="st" style="color:${s.solved || open ? w.tile : '#A9A3BD'}">${st}</span></button>`;
     }).join('');
     const HC = ['#F2B8A2', '#FF7A9C', '#FF4B6E', '#F6B8CF', '#FFD1DC', '#E8578A'];
-    const hearts = Array.from({ length: 22 }, (_, i) => {
-      const size = 12 + (i * 7) % 22, left = (i * 37) % 100, dur = 9 + (i * 5) % 9, delay = -((i * 3.1) % dur), drift = ((i % 5) - 2) * 18;
-      return `<svg class="heart" viewBox="0 0 24 22" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;opacity:${0.35 + (i % 4) * 0.15}"><path d="M12 21.5C5 16 0 11.6 0 6.5 0 2.9 2.8 0 6.3 0 8.7 0 10.8 1.3 12 3.3 13.2 1.3 15.3 0 17.7 0 21.2 0 24 2.9 24 6.5 24 11.6 19 16 12 21.5z" fill="${HC[i % HC.length]}"/></svg>`;
+    const heart = c => `<svg viewBox="0 0 24 22"><path d="M12 21.5C5 16 0 11.6 0 6.5 0 2.9 2.8 0 6.3 0 8.7 0 10.8 1.3 12 3.3 13.2 1.3 15.3 0 17.7 0 21.2 0 24 2.9 24 6.5 24 11.6 19 16 12 21.5z" fill="${c}"/></svg>`;
+    // little things from our story, drawn as tiny pictures
+    const THINGS = [
+      // burger
+      `<svg viewBox="0 0 48 44"><path d="M4 20 C4 6 44 6 44 20Z" fill="#F2A541"/><circle cx="16" cy="13" r="1.4" fill="#FFF3D6"/><circle cx="24" cy="10" r="1.4" fill="#FFF3D6"/><circle cx="32" cy="13" r="1.4" fill="#FFF3D6"/><path d="M3 22 h42 l-4 4 -4 -3 -4 3 -4 -3 -4 3 -4 -3 -4 3 -4 -3 -4 3z" fill="#7BC86C"/><rect x="5" y="25" width="38" height="6" rx="3" fill="#7A3E1D"/><rect x="4" y="31" width="40" height="3" fill="#FFC93C"/><path d="M5 34 h38 a4 4 0 0 1 -4 6 h-30 a4 4 0 0 1 -4 -6z" fill="#E8913A"/></svg>`,
+      // Nano car
+      `<svg viewBox="0 0 56 40"><path d="M6 28 V22 C6 14 12 6 24 6 H32 C42 6 48 14 50 22 V28 Z" fill="#FFC93C"/><path d="M16 20 C17 13 21 10 26 10 V20Z" fill="#BFE6FF"/><path d="M30 10 C36 10 41 13 43 20 H30Z" fill="#BFE6FF"/><rect x="4" y="26" width="48" height="6" rx="3" fill="#E8A92E"/><circle cx="15" cy="32" r="6" fill="#2A2234"/><circle cx="15" cy="32" r="2.5" fill="#C9C2D6"/><circle cx="42" cy="32" r="6" fill="#2A2234"/><circle cx="42" cy="32" r="2.5" fill="#C9C2D6"/><circle cx="50" cy="24" r="2" fill="#FFF3D6"/></svg>`,
+      // polar bear
+      `<svg viewBox="0 0 48 44"><circle cx="11" cy="10" r="7" fill="#F4F7FB"/><circle cx="37" cy="10" r="7" fill="#F4F7FB"/><circle cx="11" cy="10" r="3" fill="#D9E2EE"/><circle cx="37" cy="10" r="3" fill="#D9E2EE"/><ellipse cx="24" cy="25" rx="19" ry="17" fill="#F4F7FB"/><ellipse cx="24" cy="31" rx="9" ry="7" fill="#E3EAF3"/><circle cx="17" cy="22" r="2.2" fill="#1C1A26"/><circle cx="31" cy="22" r="2.2" fill="#1C1A26"/><ellipse cx="24" cy="28" rx="3.4" ry="2.4" fill="#1C1A26"/><path d="M21 33 q3 3 6 0" stroke="#1C1A26" stroke-width="1.5" fill="none"/><circle cx="13" cy="28" r="2.5" fill="#FFB4C2" opacity=".7"/><circle cx="35" cy="28" r="2.5" fill="#FFB4C2" opacity=".7"/></svg>`,
+      // ice cream
+      `<svg viewBox="0 0 36 52"><path d="M7 22 L18 50 L29 22Z" fill="#E8A65A"/><path d="M10 26 L26 26 M12 32 L24 32 M14 38 L22 38 M12 24 L20 44 M24 24 L16 44" stroke="#C47F3A" stroke-width="1.2"/><circle cx="18" cy="16" r="11" fill="#FFB4C2"/><circle cx="10" cy="20" r="6" fill="#FFB4C2"/><circle cx="26" cy="20" r="6" fill="#FFB4C2"/><path d="M8 19 q2 4 4 0 q2 4 4 0 q2 4 4 0 q2 4 4 0 q2 4 4 0" stroke="#F58FA8" stroke-width="2" fill="none"/><circle cx="18" cy="4" r="3.5" fill="#E8402F"/><path d="M18 1 q2 -3 5 -2" stroke="#3E7A3A" stroke-width="1.2" fill="none"/></svg>`,
+      // shop (CHAR)
+      `<svg viewBox="0 0 52 48"><rect x="6" y="18" width="40" height="28" fill="#F6E7EE"/><path d="M2 8 H50 L46 20 H6Z" fill="#EE944C"/><path d="M10 8 L8 20 M18 8 L17 20 M26 8 V20 M34 8 L35 20 M42 8 L44 20" stroke="#FFF3D6" stroke-width="2.5"/><rect x="11" y="24" width="30" height="8" rx="2" fill="#4A3550"/><text x="26" y="30.5" text-anchor="middle" font-family="Georgia,serif" font-size="7" font-weight="700" fill="#FFE3A3">CHAR</text><rect x="12" y="34" width="10" height="12" fill="#C9B6E4"/><rect x="27" y="34" width="13" height="8" fill="#FFFFFF" opacity=".8"/></svg>`
+    ];
+    const floaters = Array.from({ length: 30 }, (_, i) => {
+      const isThing = i % 3 === 1;
+      const size = isThing ? 42 + (i * 11) % 24 : 12 + (i * 7) % 20;
+      const left = (i * 37 + 5) % 100, dur = (isThing ? 13 : 9) + (i * 5) % 9, delay = -((i * 3.1) % dur), drift = ((i % 5) - 2) * 18;
+      const art = isThing ? THINGS[Math.floor(i / 3) % THINGS.length] : heart(HC[i % HC.length]);
+      const op = isThing ? 0.75 + (i % 2) * 0.2 : 0.35 + (i % 4) * 0.15;
+      return `<div class="heart" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;opacity:${op}">${art}</div>`;
     }).join('');
+    const hearts = floaters;
     $('#map').innerHTML = `<div class="hearts" aria-hidden="true">${hearts}</div><div class="map-in">
       <p class="kicker">A journey in five worlds</p>
       <h1 class="map-title">For <i>Magggss</i></h1>

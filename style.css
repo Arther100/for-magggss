@@ -13,7 +13,8 @@ button{font:inherit;cursor:pointer}
 #map{position:relative;overflow:hidden}
 .map-in{position:relative;z-index:1}
 .hearts{position:absolute;inset:0;pointer-events:none;z-index:0}
-.heart{position:absolute;bottom:-40px;animation:floatup linear infinite;filter:drop-shadow(0 0 6px rgba(255,120,160,.35))}
+.heart svg{display:block;width:100%;height:100%;overflow:visible}
+.heart{position:absolute;bottom:-60px;animation:floatup linear infinite;filter:drop-shadow(0 0 6px rgba(255,120,160,.35))}
 @keyframes floatup{0%{transform:translate(0,0) rotate(-8deg) scale(.8)}50%{transform:translate(var(--drift),-55vh) rotate(8deg) scale(1)}100%{transform:translate(0,-115vh) rotate(-6deg) scale(.9);opacity:0}}
 .live{display:inline-flex;flex-direction:column;gap:10px;margin:16px 0 34px;padding:16px 20px;border-radius:18px;background:rgba(27,24,38,.88);border:1px solid #3A2F4A;backdrop-filter:blur(4px)}
 .live-k{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#F2B8A2}
