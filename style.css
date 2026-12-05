@@ -142,8 +142,7 @@ label.lbl{display:block;font-size:13px;opacity:.8;margin:8px 0 2px}
 @keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}} .draw{stroke-dasharray:600;animation:draw 4s ease-in-out infinite alternate}
 @keyframes glow{0%,100%{opacity:.55}50%{opacity:1}} .glow{animation:glow 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition-duration:0s!important}
-  /* animations off: keep the pictures, just still, scattered over the screen */
-  .heart{bottom:auto;top:var(--y);opacity:.45!important}}
+}
 
 /* ---------- demo ---------- */
 #demo-cursor{position:fixed;left:0;top:0;width:34px;height:34px;z-index:100;pointer-events:none;transition:transform .9s cubic-bezier(.5,0,.2,1);filter:drop-shadow(0 2px 4px #0009)}

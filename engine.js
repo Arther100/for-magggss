@@ -146,13 +146,14 @@
   /* Floating pictures, moved by the page itself every frame (F-02).
      Position comes from the clock and each item's own phase, so they never line up,
      whatever the browser does with CSS animation delays. */
-  const stillMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Vijay asked for floating on every phone, so it also floats with Reduce Motion on, just slower.
+  const slowMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 1.8 : 1;
   function floatLoop(ts) {
     const map = $('#map');
-    if (!map.classList.contains('hidden') && !stillMotion) {
+    if (!map.classList.contains('hidden')) {
       const H = window.innerHeight + 180, t = ts / 1000;
       map.querySelectorAll('.heart').forEach(el => {
-        const dur = +el.dataset.dur, ph = +el.dataset.phase, dr = +el.dataset.drift;
+        const dur = +el.dataset.dur * slowMotion, ph = +el.dataset.phase, dr = +el.dataset.drift;
         const p = (t / dur + ph) % 1, w = Math.sin(p * Math.PI * 2);
         const fade = p < 0.08 ? p / 0.08 : p > 0.85 ? (1 - p) / 0.15 : 1;
         el.style.transform = `translate3d(${(dr * w).toFixed(1)}px,${(-p * H).toFixed(1)}px,0) rotate(${(w * 8).toFixed(1)}deg)`;
