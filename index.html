@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Magggss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Silkscreen&family=Caveat:wght@500;700&family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="map" class="screen"></section>
+
+  <section id="world" class="screen hidden">
+    <header class="wbar">
+      <button type="button" class="wbtn" id="backBtn">← Map</button>
+      <div class="wtitle"><small id="wdate"></small><b id="wname"></b></div>
+      <div id="tray" aria-label="Pieces found"></div>
+      <button type="button" class="wbtn" id="hintBtn">Hint</button>
+      <button type="button" class="wbtn" id="musicBtn" aria-label="Pause or play the song">Music: on</button>
+    </header>
+    <div id="stageWrap">
+      <div id="stage">
+        <div class="rotate-tip">Turn your phone sideways for the best view</div>
+        <div id="zoomer"><div id="scene"></div><div id="hotspots"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="modal" class="hidden" role="dialog" aria-modal="true">
+    <div class="mcard"><button type="button" class="mclose" aria-label="Close">×</button><div id="mbody"></div></div>
+  </div>
+  <div id="story" class="hidden"></div>
+  <div id="toast" role="status"></div>
+  <div id="yt-wrap" aria-hidden="true"><div id="yt"></div></div>
+</div>
+
+<script src="engine.js"></script>
+<script src="worlds/w1.js"></script>
+<script src="worlds/w2.js"></script>
+<script src="worlds/w3.js"></script>
+<script src="worlds/w4.js"></script>
+<script src="worlds/w5.js"></script>
+<script src="demo.js"></script>
+<script>Engine.start();</script>
+</body>
+</html>
