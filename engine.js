@@ -89,7 +89,7 @@
       <p class="map-foot">Tip: turn the sound on. Every world has its own song.<br>Stuck? Each world has three hints, each one a little clearer.</p></div>`;
     $('#map').querySelectorAll('.tile').forEach(b => b.onclick = () => enter(b.dataset.world));
     const lb = $('#letterBtn');
-    if (lb) lb.onclick = () => letterOpen() ? openLetter() : toast('Not yet! This letter opens on your birthday, 31 Dec.', 3800);
+    if (lb) lb.onclick = () => letterOpen() ? openLetter() : toast('Not yet! This letter opens at 30 Dec midnight, the moment your birthday begins.', 3800);
     if (letterOpen() && !store.letterSeen && !DEMO) { store.letterSeen = true; save(); setTimeout(openLetter, 1200); }
     tickClock();
   }
@@ -102,7 +102,7 @@
     return `<button type="button" class="env ${open ? 'open' : ''}" id="letterBtn" aria-label="${open ? 'Open your birthday letter' : 'A sealed letter, opens on your birthday'}">
       <svg viewBox="0 0 120 80" class="env-art" aria-hidden="true"><rect x="2" y="10" width="116" height="68" rx="6" fill="#F4E6D6"/><path d="M2 14 L60 52 L118 14" fill="${open ? '#EAD4BF' : '#E2C9B0'}" stroke="#C9A98A" stroke-width="2"/>
         ${open ? '<path d="M8 12 L60 -14 L112 12" fill="#EAD4BF" stroke="#C9A98A" stroke-width="2"/>' : ''}<circle cx="60" cy="50" r="11" fill="#A63D4F"/><path d="M60 56 c-5 -3 -7 -6 -7 -9 a3.5 3.5 0 0 1 7 -1 a3.5 3.5 0 0 1 7 1 c0 3 -2 6 -7 9z" fill="#F7D9CF"/></svg>
-      <span class="env-t"><b>${open ? 'Your birthday letter is here' : 'A letter for you'}</b><span>${open ? 'Tap to open it' : 'Sealed until 31 Dec, midnight'}</span></span></button>`;
+      <span class="env-t"><b>${open ? 'Your birthday letter is here' : 'A letter for you'}</b><span>${open ? 'Tap to open it' : 'Sealed until 30 Dec midnight · 12:00 AM'}</span></span></button>`;
   }
   function openLetter() {
     const L = window.LETTER; let el = $('#letter');
