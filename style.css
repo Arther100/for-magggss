@@ -26,6 +26,35 @@ button{font:inherit;cursor:pointer}
 .live-next{font-size:14px;color:#CFC9E0}
 .live-next:empty{display:none}
 @media (max-width:500px){.cd{min-width:62px}.cd b{font-size:30px}}
+.floatname{width:auto!important;height:auto!important;font-family:'Caveat',cursive;font-weight:700;color:#F2B8A2;white-space:nowrap;text-shadow:0 0 12px rgba(242,184,162,.55)}
+
+/* ---------- hint catch game ---------- */
+.hg-area{position:relative;height:260px;border-radius:14px;border:1px dashed var(--line);background:rgba(127,127,127,.08);overflow:hidden;margin-top:6px}
+.hg-t{position:absolute;width:56px;height:56px;padding:4px;border:0;background:transparent;transition:left .35s ease,top .35s ease}
+.hg-t svg{width:100%;height:100%;display:block}
+.hg-t:active{transform:scale(.85)}
+.hg-win{padding:16px 18px;border-radius:14px;border:1px solid var(--accent);font-size:17px;line-height:1.5;margin-top:6px}
+
+/* ---------- birthday letter ---------- */
+.env{display:flex;align-items:center;gap:16px;margin:-14px 0 34px;padding:14px 20px 14px 14px;border-radius:18px;border:1px solid #3A2F4A;background:rgba(27,24,38,.88);color:#EDE9F7;text-align:left;max-width:440px;width:100%}
+.env-art{width:96px;flex:0 0 96px;overflow:visible}
+.env-t b{display:block;font-family:'Space Grotesk',sans-serif;font-size:19px;color:#fff}
+.env-t span{display:block;font-size:14px;color:#CFC9E0;margin-top:4px}
+.env.open{border-color:#F2B8A2;animation:envglow 2.2s ease-in-out infinite}
+.env.open .env-t b{color:#F2B8A2}
+@keyframes envglow{0%,100%{box-shadow:0 0 0 0 rgba(242,184,162,0)}50%{box-shadow:0 0 0 8px rgba(242,184,162,.18)}}
+#letter{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,5,16,.82);animation:fadein .8s}
+#letter.hidden{display:none}
+.paper{position:relative;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:40px 34px 34px;border-radius:10px;background:#F8EEE2;color:#3A2430;box-shadow:0 40px 100px rgba(0,0,0,.6);background-image:repeating-linear-gradient(transparent 0 41px,#E6D3C2 41px 42px);text-align:center}
+.lclose{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:12px;border:1px solid #D9BBA1;background:transparent;color:#7A4A55;font-size:22px}
+.lk{margin:0;font:600 12px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#A63D4F}
+.lt{margin:8px 0 18px;font-family:'Caveat',cursive;font-size:30px;color:#7A4A55}
+.poem p{margin:0;font-family:'Kavivanar','Noto Sans Tamil',serif;font-size:21px;line-height:42px;opacity:0;animation:inkin 1s ease forwards}
+.poem p.gap{height:20px;opacity:1}
+.wish{margin:26px 0 4px;font-family:'Caveat',cursive;font-size:40px;font-weight:700;color:#A63D4F;opacity:0;animation:inkin 1.2s ease forwards}
+.from{margin:0;font-family:'Caveat',cursive;font-size:28px;opacity:0;animation:inkin 1s ease forwards}
+@keyframes inkin{from{opacity:0;transform:translateY(6px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+@media (max-width:500px){.paper{padding:36px 18px 26px}.poem p{font-size:17px;line-height:36px}.wish{font-size:32px}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
 .tile{position:relative;text-align:left;min-height:210px;padding:18px;border-radius:18px;border:1px solid #2F2B3F;background:#1B1826;color:#EDE9F7;display:flex;flex-direction:column;gap:6px;transition:transform .2s}
 .tile:not([disabled]):hover{transform:translateY(-4px)}

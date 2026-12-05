@@ -55,16 +55,21 @@
       `<svg viewBox="0 0 48 52"><path d="M36 18 h5 a6 6 0 0 1 6 6 v10 a6 6 0 0 1 -6 6 h-5" fill="none" stroke="#E8F0F7" stroke-width="4"/><rect x="6" y="14" width="32" height="34" rx="5" fill="#F2B233"/><rect x="6" y="14" width="32" height="34" rx="5" fill="none" stroke="#E8F0F7" stroke-width="3"/><circle cx="14" cy="34" r="1.6" fill="#FFE58A"/><circle cx="22" cy="40" r="1.4" fill="#FFE58A"/><circle cx="28" cy="30" r="1.8" fill="#FFE58A"/><path d="M4 16 c0 -8 6 -12 12 -10 c3 -6 12 -6 15 0 c6 -2 11 3 9 10 z" fill="#FFFFFF"/><circle cx="12" cy="8" r="4" fill="#FFFFFF"/></svg>`,
       // wine glass
       `<svg viewBox="0 0 36 56"><path d="M6 4 h24 c1 14 -3 22 -12 24 c-9 -2 -13 -10 -12 -24z" fill="#F4F7FB" opacity=".35"/><path d="M7.4 12 h21.2 c-0.6 9 -4 14 -10.6 15.6 c-6.6 -1.6 -10 -6.6 -10.6 -15.6z" fill="#B3123E"/><path d="M6 4 h24 c1 14 -3 22 -12 24 c-9 -2 -13 -10 -12 -24z" fill="none" stroke="#E8F0F7" stroke-width="2"/><rect x="16.8" y="28" width="2.4" height="20" fill="#E8F0F7"/><ellipse cx="18" cy="50" rx="10" ry="3" fill="#E8F0F7"/><path d="M11 8 q-1 6 1 10" stroke="#FFFFFF" stroke-width="1.6" fill="none" opacity=".7"/></svg>`,
+      // kitchen: stove with a pot and steam
+      `<svg viewBox="0 0 52 52"><path d="M18 12 q-3 -5 0 -9 M25 12 q-3 -5 0 -9 M32 12 q-3 -5 0 -9" stroke="#C9C2D6" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/><rect x="12" y="14" width="26" height="12" rx="3" fill="#E8402F"/><rect x="8" y="14" width="34" height="3" rx="1.5" fill="#B8301F"/><rect x="4" y="26" width="44" height="24" rx="4" fill="#F4F2EE"/><rect x="4" y="26" width="44" height="5" fill="#C9C2D6"/><circle cx="14" cy="28.5" r="1.6" fill="#E8402F"/><circle cx="26" cy="28.5" r="1.6" fill="#E8402F"/><circle cx="38" cy="28.5" r="1.6" fill="#E8402F"/><rect x="10" y="34" width="32" height="12" rx="2" fill="#2A2234"/><rect x="14" y="37" width="24" height="6" rx="1" fill="#FF9F43" opacity=".8"/></svg>`,
+      // her name
+      'NAME',
       // shop (CHAR)
       `<svg viewBox="0 0 52 48"><rect x="6" y="18" width="40" height="28" fill="#F6E7EE"/><path d="M2 8 H50 L46 20 H6Z" fill="#EE944C"/><path d="M10 8 L8 20 M18 8 L17 20 M26 8 V20 M34 8 L35 20 M42 8 L44 20" stroke="#FFF3D6" stroke-width="2.5"/><rect x="11" y="24" width="30" height="8" rx="2" fill="#4A3550"/><text x="26" y="30.5" text-anchor="middle" font-family="Georgia,serif" font-size="7" font-weight="700" fill="#FFE3A3">CHAR</text><rect x="12" y="34" width="10" height="12" fill="#C9B6E4"/><rect x="27" y="34" width="13" height="8" fill="#FFFFFF" opacity=".8"/></svg>`
     ];
-    const floaters = Array.from({ length: 36 }, (_, i) => {
+    const floaters = Array.from({ length: 44 }, (_, i) => {
       const isThing = i % 2 === 1;
       const size = isThing ? 42 + (i * 11) % 24 : 12 + (i * 7) % 20;
       const left = (i * 37 + 5) % 100, dur = (isThing ? 13 : 9) + (i * 5) % 9, delay = -((i * 3.1) % dur), drift = ((i % 5) - 2) * 18;
       const art = isThing ? THINGS[Math.floor(i / 2) % THINGS.length] : heart(HC[i % HC.length]);
       const op = isThing ? 0.75 : 0.35 + (i % 4) * 0.15;
       const y = (i * 47 + 13) % 94; // resting height when the phone has animations turned off
+      if (art === 'NAME') return `<div class="heart floatname" style="left:${Math.min(left, 72)}%;font-size:${Math.round(size * 0.6)}px;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;--y:${y}%">Magggss</div>`;
       return `<div class="heart" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;--y:${y}%;opacity:${op}">${art}</div>`;
     }).join('');
     const hearts = floaters;
@@ -77,10 +82,40 @@
         <div class="live-row">${['days', 'hours', 'minutes', 'seconds'].map(u => `<div class="cd"><b id="cd-${u}">00</b><span>${u}</span></div>`).join('')}</div>
         <span class="live-next" id="cd-next"></span>
       </div>
+      ${letterCard()}
       <div class="tiles">${tiles}</div>
       <p class="map-foot">Tip: turn the sound on. Every world has its own song.<br>Stuck? Each world has three hints, each one a little clearer.</p></div>`;
     $('#map').querySelectorAll('.tile').forEach(b => b.onclick = () => enter(b.dataset.world));
+    const lb = $('#letterBtn');
+    if (lb) lb.onclick = () => letterOpen() ? openLetter() : toast('Not yet! This letter opens on your birthday, 31 Dec.', 3800);
+    if (letterOpen() && !store.letterSeen && !DEMO) { store.letterSeen = true; save(); setTimeout(openLetter, 1200); }
     tickClock();
+  }
+
+  /* ---------- the birthday letter (main page, from 31 Dec) ---------- */
+  function letterOpen() { const L = window.LETTER; if (!L) return false; const [y, m, d] = L.opens.split('-').map(Number); return PREVIEW || now() >= new Date(y, m - 1, d); }
+  function letterCard() {
+    if (!window.LETTER) return '';
+    const open = letterOpen();
+    return `<button type="button" class="env ${open ? 'open' : ''}" id="letterBtn" aria-label="${open ? 'Open your birthday letter' : 'A sealed letter, opens on your birthday'}">
+      <svg viewBox="0 0 120 80" class="env-art" aria-hidden="true"><rect x="2" y="10" width="116" height="68" rx="6" fill="#F4E6D6"/><path d="M2 14 L60 52 L118 14" fill="${open ? '#EAD4BF' : '#E2C9B0'}" stroke="#C9A98A" stroke-width="2"/>
+        ${open ? '<path d="M8 12 L60 -14 L112 12" fill="#EAD4BF" stroke="#C9A98A" stroke-width="2"/>' : ''}<circle cx="60" cy="50" r="11" fill="#A63D4F"/><path d="M60 56 c-5 -3 -7 -6 -7 -9 a3.5 3.5 0 0 1 7 -1 a3.5 3.5 0 0 1 7 1 c0 3 -2 6 -7 9z" fill="#F7D9CF"/></svg>
+      <span class="env-t"><b>${open ? 'Your birthday letter is here' : 'A letter for you'}</b><span>${open ? 'Tap to open it' : 'Sealed until 31 Dec, midnight'}</span></span></button>`;
+  }
+  function openLetter() {
+    const L = window.LETTER; let el = $('#letter');
+    if (!el) { el = document.createElement('div'); el.id = 'letter'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el); }
+    el.innerHTML = `<div class="paper">
+      <button type="button" class="lclose" aria-label="Close the letter">×</button>
+      <p class="lk">31 December · for you</p>
+      <p class="lt">This is what I feel</p>
+      <div class="poem">${L.lines.map((l, i) => l ? `<p style="animation-delay:${0.6 + i * 0.45}s">${l}</p>` : '<p class="gap"></p>').join('')}</div>
+      <p class="wish" style="animation-delay:${0.8 + L.lines.length * 0.45}s">${L.wish}</p>
+      <p class="from" style="animation-delay:${1.4 + L.lines.length * 0.45}s">— ${L.from}</p></div>`;
+    el.classList.remove('hidden');
+    const close = () => el.classList.add('hidden');
+    el.querySelector('.lclose').onclick = close;
+    el.onclick = e => { if (e.target === el) close(); };
   }
 
   /* live countdown on the map, updated every second */
@@ -205,10 +240,35 @@
   }
 
   /* ---------- hints ---------- */
+  /* Every hint has to be won with a small catch game, one per world. */
+  const HINT_GAMES = {
+    w1: { what: 'the bug', art: '<svg viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="9" ry="12" fill="#FF3D81"/><circle cx="20" cy="9" r="5" fill="#FF3D81"/><path d="M11 16 l-7 -4 M11 23 h-8 M11 30 l-7 4 M29 16 l7 -4 M29 23 h8 M29 30 l7 4 M17 5 l-3 -4 M23 5 l3 -4" stroke="#00E5FF" stroke-width="2.4" stroke-linecap="round"/><line x1="20" y1="12" x2="20" y2="34" stroke="#0A1020" stroke-width="2"/></svg>' },
+    w2: { what: 'the bird', art: '<svg viewBox="0 0 40 30" shape-rendering="crispEdges"><rect x="6" y="10" width="22" height="14" fill="#FFFFFF"/><rect x="24" y="4" width="10" height="10" fill="#FFFFFF"/><rect x="34" y="8" width="6" height="4" fill="#FFB020"/><rect x="28" y="7" width="3" height="3" fill="#2A1A08"/><rect x="10" y="4" width="10" height="8" fill="#E8E8E8"/></svg>' },
+    w3: { what: 'the raindrop', art: '<svg viewBox="0 0 30 40"><path d="M15 2 C24 16 28 22 28 27 a13 13 0 0 1 -26 0 c0 -5 4 -11 13 -25z" fill="#7FA2D6"/><path d="M9 26 a6 6 0 0 0 5 7" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>' },
+    w4: { what: 'the balloon', art: '<svg viewBox="0 0 30 46"><ellipse cx="15" cy="15" rx="13" ry="15" fill="#FF4B4B"/><path d="M12 30 l3 4 3-4z" fill="#FF4B4B"/><path d="M15 34 q-4 5 0 11" stroke="#9A8C70" stroke-width="1.5" fill="none"/><ellipse cx="10" cy="10" rx="3" ry="5" fill="#FFFFFF" opacity=".5"/></svg>' },
+    w5: { what: 'the pen tool', art: '<svg viewBox="0 0 40 40"><path d="M20 2 L30 22 L20 36 L10 22 Z" fill="#4ADE80" stroke="#0B3D2E" stroke-width="2"/><circle cx="20" cy="22" r="3" fill="#0B3D2E"/><line x1="20" y1="2" x2="20" y2="19" stroke="#0B3D2E" stroke-width="2"/></svg>' }
+  };
+  function hintList(n) { return current.hints.slice(0, n).map((h, i) => `<p><b>Hint ${i + 1}:</b> ${h}</p>`).join(''); }
   $('#hintBtn').onclick = () => {
-    const h = current.hints[Math.min(hintIdx, current.hints.length - 1)];
-    toast('<b>Hint ' + (Math.min(hintIdx, 2) + 1) + ' of 3:</b> ' + h, 7000);
-    hintIdx++;
+    const s = ws(current.id), got = s.hints || 0, g = HINT_GAMES[current.id];
+    if (got >= current.hints.length) { modal(`<h3>Your hints</h3>${hintList(got)}`); return; }
+    const NEED = 5; let hits = 0;
+    modal(`<h3>Hint ${got + 1} of ${current.hints.length}</h3><p>Win it first: catch ${g.what} ${NEED} times.</p>
+      <div class="hg-area" id="hga"><button type="button" class="hg-t" data-k="hint-target" aria-label="Catch ${g.what}">${g.art}</button></div>
+      <p class="msg" id="hgm">0 of ${NEED}</p>${got ? '<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">' + hintList(got) : ''}`, el => {
+      const area = el.querySelector('#hga'), t = el.querySelector('.hg-t');
+      const hop = () => { t.style.left = (5 + Math.random() * 78) + '%'; t.style.top = (5 + Math.random() * 70) + '%'; };
+      hop(); const iv = setInterval(hop, 950); cleanup.push(() => clearInterval(iv));
+      t.onclick = () => {
+        hits++; el.querySelector('#hgm').textContent = hits + ' of ' + NEED; beep(520 + hits * 90, 120); hop();
+        if (hits >= NEED) {
+          clearInterval(iv); s.hints = got + 1; save();
+          area.outerHTML = `<div class="hg-win"><b>Hint ${got + 1}:</b> ${current.hints[got]}</div>`;
+          el.querySelector('#hgm').textContent = 'You won the hint!';
+        }
+      };
+      area.onclick = e => { if (e.target === area) { el.querySelector('#hgm').textContent = 'Missed! ' + hits + ' of ' + NEED; } };
+    });
   };
   $('#backBtn').onclick = leave;
 
