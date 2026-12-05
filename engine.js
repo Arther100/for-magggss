@@ -26,9 +26,6 @@
 
   /* ---------- map ---------- */
   function renderMap() {
-    const bday = new Date(2026, 11, 31);
-    const left = Math.max(0, bday - now());
-    const days = Math.ceil(left / 86400000);
     const tiles = worlds.map((w, i) => {
       const open = isOpen(w), s = ws(w.id);
       const daysTo = Math.ceil((openDate(w) - now()) / 86400000);
@@ -40,15 +37,45 @@
         <span class="nm">${w.name}</span><span class="em">${w.emotion}</span>
         <span class="st" style="color:${s.solved || open ? w.tile : '#A9A3BD'}">${st}</span></button>`;
     }).join('');
-    $('#map').innerHTML = `<div class="map-in">
+    const HC = ['#F2B8A2', '#FF7A9C', '#FF4B6E', '#F6B8CF', '#FFD1DC', '#E8578A'];
+    const hearts = Array.from({ length: 22 }, (_, i) => {
+      const size = 12 + (i * 7) % 22, left = (i * 37) % 100, dur = 9 + (i * 5) % 9, delay = -((i * 3.1) % dur), drift = ((i % 5) - 2) * 18;
+      return `<svg class="heart" viewBox="0 0 24 22" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;opacity:${0.35 + (i % 4) * 0.15}"><path d="M12 21.5C5 16 0 11.6 0 6.5 0 2.9 2.8 0 6.3 0 8.7 0 10.8 1.3 12 3.3 13.2 1.3 15.3 0 17.7 0 21.2 0 24 2.9 24 6.5 24 11.6 19 16 12 21.5z" fill="${HC[i % HC.length]}"/></svg>`;
+    }).join('');
+    $('#map').innerHTML = `<div class="hearts" aria-hidden="true">${hearts}</div><div class="map-in">
       <p class="kicker">A journey in five worlds</p>
       <h1 class="map-title">For <i>Magggss</i></h1>
       <p class="map-intro">One world opens every week. Each one hides a puzzle. Solve it and you fall deeper into our story. The next world only opens on its day, and only after you've solved the one before it.</p>
-      <div class="bday"><span>Your birthday in</span><b>${days > 0 ? days + (days === 1 ? ' day' : ' days') : 'today!'}</b></div>
+      <div class="live" role="timer" aria-label="Time until your birthday">
+        <span class="live-k">Your birthday in</span>
+        <div class="live-row">${['days', 'hours', 'minutes', 'seconds'].map(u => `<div class="cd"><b id="cd-${u}">00</b><span>${u}</span></div>`).join('')}</div>
+        <span class="live-next" id="cd-next"></span>
+      </div>
       <div class="tiles">${tiles}</div>
       <p class="map-foot">Tip: turn the sound on. Every world has its own song.<br>Stuck? Each world has three hints, each one a little clearer.</p></div>`;
     $('#map').querySelectorAll('.tile').forEach(b => b.onclick = () => enter(b.dataset.world));
+    tickClock();
   }
+
+  /* live countdown on the map, updated every second */
+  function tickClock() {
+    if (!$('#cd-days')) return;
+    const t = now(), bday = new Date(2026, 11, 31);
+    let L = Math.max(0, Math.floor((bday - t) / 1000));
+    const pad = n => String(n).padStart(2, '0');
+    $('#cd-days').textContent = pad(Math.floor(L / 86400));
+    $('#cd-hours').textContent = pad(Math.floor(L % 86400 / 3600));
+    $('#cd-minutes').textContent = pad(Math.floor(L % 3600 / 60));
+    $('#cd-seconds').textContent = pad(L % 60);
+    if (L === 0) $('.live-k').textContent = 'Happy birthday, Magggss!';
+    const nxt = worlds.find(w => !ws(w.id).solved && !dateReached(w));
+    if (nxt) {
+      const s = Math.max(0, Math.floor((openDate(nxt) - t) / 1000));
+      $('#cd-next').textContent = 'Next world (' + nxt.name + ') in ' + Math.floor(s / 86400) + 'd ' + pad(Math.floor(s % 86400 / 3600)) + 'h ' + pad(Math.floor(s % 3600 / 60)) + 'm ' + pad(s % 60) + 's';
+      if (s === 0) renderMap();
+    } else $('#cd-next').textContent = '';
+  }
+  setInterval(() => { if (!$('#map').classList.contains('hidden')) tickClock(); }, 1000);
 
   /* ---------- world ---------- */
   function themeVars(t) {

@@ -10,8 +10,20 @@ button{font:inherit;cursor:pointer}
 .map-title{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(40px,7vw,72px);line-height:1;margin:0;color:#fff}
 .map-title i{font-family:'Caveat',cursive;font-style:normal;color:#F2B8A2;font-size:1.15em}
 .map-intro{max-width:640px;font-size:17px;line-height:1.6;color:#CFC9E0;margin:18px 0 8px}
-.bday{display:inline-flex;gap:12px;align-items:baseline;margin:14px 0 34px;padding:12px 18px;border-radius:14px;background:#1B1826;border:1px solid #2F2B3F}
-.bday b{font-family:'Space Grotesk',sans-serif;font-size:26px;color:#4ADE80}
+#map{position:relative;overflow:hidden}
+.map-in{position:relative;z-index:1}
+.hearts{position:absolute;inset:0;pointer-events:none;z-index:0}
+.heart{position:absolute;bottom:-40px;animation:floatup linear infinite;filter:drop-shadow(0 0 6px rgba(255,120,160,.35))}
+@keyframes floatup{0%{transform:translate(0,0) rotate(-8deg) scale(.8)}50%{transform:translate(var(--drift),-55vh) rotate(8deg) scale(1)}100%{transform:translate(0,-115vh) rotate(-6deg) scale(.9);opacity:0}}
+.live{display:inline-flex;flex-direction:column;gap:10px;margin:16px 0 34px;padding:16px 20px;border-radius:18px;background:rgba(27,24,38,.88);border:1px solid #3A2F4A;backdrop-filter:blur(4px)}
+.live-k{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#F2B8A2}
+.live-row{display:flex;gap:10px;flex-wrap:wrap}
+.cd{min-width:76px;padding:10px 8px;border-radius:12px;background:#12101A;border:1px solid #2F2B3F;text-align:center}
+.cd b{display:block;font-family:'Space Grotesk',sans-serif;font-size:38px;line-height:1;color:#4ADE80;font-variant-numeric:tabular-nums}
+.cd span{display:block;margin-top:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A9A3BD}
+.live-next{font-size:14px;color:#CFC9E0}
+.live-next:empty{display:none}
+@media (max-width:500px){.cd{min-width:62px}.cd b{font-size:30px}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
 .tile{position:relative;text-align:left;min-height:210px;padding:18px;border-radius:18px;border:1px solid #2F2B3F;background:#1B1826;color:#EDE9F7;display:flex;flex-direction:column;gap:6px;transition:transform .2s}
 .tile:not([disabled]):hover{transform:translateY(-4px)}
