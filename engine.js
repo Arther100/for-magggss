@@ -49,16 +49,23 @@
       `<svg viewBox="0 0 48 44"><circle cx="11" cy="10" r="7" fill="#F4F7FB"/><circle cx="37" cy="10" r="7" fill="#F4F7FB"/><circle cx="11" cy="10" r="3" fill="#D9E2EE"/><circle cx="37" cy="10" r="3" fill="#D9E2EE"/><ellipse cx="24" cy="25" rx="19" ry="17" fill="#F4F7FB"/><ellipse cx="24" cy="31" rx="9" ry="7" fill="#E3EAF3"/><circle cx="17" cy="22" r="2.2" fill="#1C1A26"/><circle cx="31" cy="22" r="2.2" fill="#1C1A26"/><ellipse cx="24" cy="28" rx="3.4" ry="2.4" fill="#1C1A26"/><path d="M21 33 q3 3 6 0" stroke="#1C1A26" stroke-width="1.5" fill="none"/><circle cx="13" cy="28" r="2.5" fill="#FFB4C2" opacity=".7"/><circle cx="35" cy="28" r="2.5" fill="#FFB4C2" opacity=".7"/></svg>`,
       // ice cream
       `<svg viewBox="0 0 36 52"><path d="M7 22 L18 50 L29 22Z" fill="#E8A65A"/><path d="M10 26 L26 26 M12 32 L24 32 M14 38 L22 38 M12 24 L20 44 M24 24 L16 44" stroke="#C47F3A" stroke-width="1.2"/><circle cx="18" cy="16" r="11" fill="#FFB4C2"/><circle cx="10" cy="20" r="6" fill="#FFB4C2"/><circle cx="26" cy="20" r="6" fill="#FFB4C2"/><path d="M8 19 q2 4 4 0 q2 4 4 0 q2 4 4 0 q2 4 4 0 q2 4 4 0" stroke="#F58FA8" stroke-width="2" fill="none"/><circle cx="18" cy="4" r="3.5" fill="#E8402F"/><path d="M18 1 q2 -3 5 -2" stroke="#3E7A3A" stroke-width="1.2" fill="none"/></svg>`,
+      // cigarette with smoke
+      `<svg viewBox="0 0 60 40"><path d="M44 22 q-4 -6 0 -11 q4 -5 0 -10" stroke="#C9C2D6" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/><path d="M50 21 q-3 -5 1 -9 q3 -4 0 -8" stroke="#C9C2D6" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".55"/><rect x="2" y="24" width="18" height="9" rx="2" fill="#E8A65A"/><circle cx="7" cy="27" r="1" fill="#C47F3A"/><circle cx="13" cy="30" r="1" fill="#C47F3A"/><rect x="20" y="24" width="30" height="9" fill="#F4F2EE"/><rect x="50" y="24" width="5" height="9" fill="#8A8494"/><rect x="54" y="24" width="4" height="9" rx="1.5" fill="#FF6B3D"/><circle cx="57" cy="28.5" r="2" fill="#FFC93C"/></svg>`,
+      // beer mug
+      `<svg viewBox="0 0 48 52"><path d="M36 18 h5 a6 6 0 0 1 6 6 v10 a6 6 0 0 1 -6 6 h-5" fill="none" stroke="#E8F0F7" stroke-width="4"/><rect x="6" y="14" width="32" height="34" rx="5" fill="#F2B233"/><rect x="6" y="14" width="32" height="34" rx="5" fill="none" stroke="#E8F0F7" stroke-width="3"/><circle cx="14" cy="34" r="1.6" fill="#FFE58A"/><circle cx="22" cy="40" r="1.4" fill="#FFE58A"/><circle cx="28" cy="30" r="1.8" fill="#FFE58A"/><path d="M4 16 c0 -8 6 -12 12 -10 c3 -6 12 -6 15 0 c6 -2 11 3 9 10 z" fill="#FFFFFF"/><circle cx="12" cy="8" r="4" fill="#FFFFFF"/></svg>`,
+      // wine glass
+      `<svg viewBox="0 0 36 56"><path d="M6 4 h24 c1 14 -3 22 -12 24 c-9 -2 -13 -10 -12 -24z" fill="#F4F7FB" opacity=".35"/><path d="M7.4 12 h21.2 c-0.6 9 -4 14 -10.6 15.6 c-6.6 -1.6 -10 -6.6 -10.6 -15.6z" fill="#B3123E"/><path d="M6 4 h24 c1 14 -3 22 -12 24 c-9 -2 -13 -10 -12 -24z" fill="none" stroke="#E8F0F7" stroke-width="2"/><rect x="16.8" y="28" width="2.4" height="20" fill="#E8F0F7"/><ellipse cx="18" cy="50" rx="10" ry="3" fill="#E8F0F7"/><path d="M11 8 q-1 6 1 10" stroke="#FFFFFF" stroke-width="1.6" fill="none" opacity=".7"/></svg>`,
       // shop (CHAR)
       `<svg viewBox="0 0 52 48"><rect x="6" y="18" width="40" height="28" fill="#F6E7EE"/><path d="M2 8 H50 L46 20 H6Z" fill="#EE944C"/><path d="M10 8 L8 20 M18 8 L17 20 M26 8 V20 M34 8 L35 20 M42 8 L44 20" stroke="#FFF3D6" stroke-width="2.5"/><rect x="11" y="24" width="30" height="8" rx="2" fill="#4A3550"/><text x="26" y="30.5" text-anchor="middle" font-family="Georgia,serif" font-size="7" font-weight="700" fill="#FFE3A3">CHAR</text><rect x="12" y="34" width="10" height="12" fill="#C9B6E4"/><rect x="27" y="34" width="13" height="8" fill="#FFFFFF" opacity=".8"/></svg>`
     ];
-    const floaters = Array.from({ length: 30 }, (_, i) => {
-      const isThing = i % 3 === 1;
+    const floaters = Array.from({ length: 36 }, (_, i) => {
+      const isThing = i % 2 === 1;
       const size = isThing ? 42 + (i * 11) % 24 : 12 + (i * 7) % 20;
       const left = (i * 37 + 5) % 100, dur = (isThing ? 13 : 9) + (i * 5) % 9, delay = -((i * 3.1) % dur), drift = ((i % 5) - 2) * 18;
-      const art = isThing ? THINGS[Math.floor(i / 3) % THINGS.length] : heart(HC[i % HC.length]);
-      const op = isThing ? 0.75 + (i % 2) * 0.2 : 0.35 + (i % 4) * 0.15;
-      return `<div class="heart" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;opacity:${op}">${art}</div>`;
+      const art = isThing ? THINGS[Math.floor(i / 2) % THINGS.length] : heart(HC[i % HC.length]);
+      const op = isThing ? 0.75 : 0.35 + (i % 4) * 0.15;
+      const y = (i * 47 + 13) % 94; // resting height when the phone has animations turned off
+      return `<div class="heart" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;--y:${y}%;opacity:${op}">${art}</div>`;
     }).join('');
     const hearts = floaters;
     $('#map').innerHTML = `<div class="hearts" aria-hidden="true">${hearts}</div><div class="map-in">
