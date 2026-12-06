@@ -9,7 +9,7 @@ Static site. No build step. Works on GitHub Pages.
 4. After a minute the site is at `https://<your-username>.github.io/for-magggss/`.
 
 ## Dates
-World 1 opens 8 Dec, World 2 14 Dec, World 3 20 Dec, World 4 26 Dec, World 5 31 Dec 2026,
+World 1 opens 8 Dec, World 2 14 Dec, World 3 20 Dec, World 4 26 Dec, World 5 29 Dec 2026,
 at midnight on her phone's clock. A world opens only when its date has come AND the world before it is solved.
 Change a date: the `date:` line at the top of each file in `worlds/`.
 

@@ -15,9 +15,9 @@
 
   Engine.add({
     id: 'w5', name: 'The Designer\'s Artboard', emotion: 'Some little gap, then home',
-    date: '2026-12-31', song: 'fLnMzPk_p_M', tile: '#4ADE80',
+    date: '2026-12-29', song: 'fLnMzPk_p_M', tile: '#4ADE80',
     theme: { bg: '#0B3D2E', fg: '#E8FFF0', panel: '#0F4A38', line: '#1F8A5B', accent: '#4ADE80', onaccent: '#0B3D2E', font: "'Space Grotesk',Inter,sans-serif", radius: '14px' },
-    intro: 'Happy birthday. The last world is green. The design is almost finished. Only one gap is left.',
+    intro: 'Two days to your birthday. The last world is green. The design is almost finished. Only one gap is left.',
     pieces: [{ id: 'layers', label: 'layers' }, { id: 'opacity', label: 'opacity' }, { id: 'swatch', label: 'swatch' }, { id: 'align', label: 'gap' }],
     scene(ctx) {
       const d = D(ctx), L = d.layers, aligned = ctx.has('align'), solved = ctx.state.solved;

@@ -162,7 +162,7 @@ window.Demo = (function () {
       setup();
       await sleep(800);
       await card('Magggss · the full solution', 'For Vijay only. How every world is found, played and solved, from World 1 to the birthday finale.', 5200);
-      await say('This is the map she sees. One world opens each week: 8, 14, 20, 26 and 31 December. In this walkthrough all five are open.', 5600, 'The map');
+      await say('This is the map she sees. One world opens each week: 8, 14, 20, 26 and 29 December. In this walkthrough all five are open.', 5600, 'The map');
       try { await w1(); await w2(); await w3(); await w4(); await w5(); }
       catch (e) { await say('Demo stopped: ' + e.message, 8000); window.__demoError = e.message; }
       await card('That\'s the whole journey', 'Five worlds, four pieces each, one answer per world: 1704 · MAGGGSS · CHAR · KITCHEN WITH WEED · 3112.', 6000);

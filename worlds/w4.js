@@ -71,7 +71,7 @@
     story: {
       title: 'Then we became a family',
       text: 'Toy kitchens, real dreams. We started planning a home together, and one moment we waited for more than any other.',
-      next: 'The last world opens on your birthday, <b>31 Dec</b>. It\'s green. Something in it is missing.'
+      next: 'The last world opens on <b>29 Dec</b>, two days before your birthday. It\'s green. Something in it is missing.'
     }
   });
 
