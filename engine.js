@@ -2,6 +2,7 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const params = new URLSearchParams(location.search);
+  const MAP_SONG = 'LT9kzvUfvsk'; // countdown / map page song (Vijay, 7 Dec)
   const KEY = 'magggss-journey-v2'; // v2: all progress reset on 5 Dec
   const worlds = [];
   let store = load();
@@ -185,7 +186,7 @@
     closeModal(); $('#story').classList.add('hidden');
     $('#world').classList.add('hidden'); $('#map').classList.remove('hidden');
     document.documentElement.removeAttribute('style'); current = null; renderMap();
-    stopSong();
+    playSong(MAP_SONG);
   }
   function rerender() {
     const s = ws(current.id);
@@ -372,7 +373,7 @@
       gate.id = 'gate';
       gate.innerHTML = '<div><p class="kicker">Sound on, please</p><h1 class="map-title">For <i>Magggss</i></h1><button type="button" class="go" id="gateBtn">Tap to begin</button></div>';
       document.body.appendChild(gate);
-      $('#gateBtn').onclick = () => { makePlayer(worlds[0].song).then(p => { if (p && !pendingSong) p.pauseVideo(); }); gate.remove(); };
+      $('#gateBtn').onclick = () => { playSong(MAP_SONG); gate.remove(); };
     },
     enter, leave, worlds, ctx, DEMO
   };

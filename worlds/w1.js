@@ -26,7 +26,7 @@
 
   Engine.add({
     id: 'w1', name: 'The Programmer\'s Terminal', emotion: 'Getting to know each other as strangers',
-    date: '2026-12-08', song: 'QxWoYkrgpJE', tile: '#00E5FF',
+    date: '2026-12-08', song: '6MU6JzA9BnE', tile: '#00E5FF',
     theme: { bg: '#0A1020', fg: '#DDE7FF', panel: '#111B33', line: '#2A3D66', accent: '#00E5FF', onaccent: '#0A1020', font: "'JetBrains Mono',ui-monospace,monospace", radius: '8px' },
     intro: 'A computer from long ago. Something important was deleted from it. Click around the screen.',
     pieces: [
