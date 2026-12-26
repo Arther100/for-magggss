@@ -108,20 +108,59 @@
         ${open ? '<path d="M8 12 L60 -14 L112 12" fill="#EAD4BF" stroke="#C9A98A" stroke-width="2"/>' : ''}<circle cx="60" cy="50" r="11" fill="#A63D4F"/><path d="M60 56 c-5 -3 -7 -6 -7 -9 a3.5 3.5 0 0 1 7 -1 a3.5 3.5 0 0 1 7 1 c0 3 -2 6 -7 9z" fill="#F7D9CF"/></svg>
       <span class="env-t"><b>${open ? 'Your birthday letter is here' : 'A letter for you'}</b><span>${open ? 'Tap to open it' : 'Sealed until 30 Dec midnight · 12:00 AM'}</span></span></button>`;
   }
-  function openLetter() {
-    const L = window.LETTER; let el = $('#letter');
+  /* The letter text is locked with a PIN (letter.js holds only the locked data). */
+  let letterText = null;
+  async function unseal(pin) {
+    const S = window.LETTER.sealed, b = x => Uint8Array.from(atob(x), ch => ch.charCodeAt(0));
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b(S.salt), iterations: S.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const out = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(S.iv) }, key, b(S.data));
+    return JSON.parse(new TextDecoder().decode(out));
+  }
+  function letterShell() {
+    let el = $('#letter');
     if (!el) { el = document.createElement('div'); el.id = 'letter'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el); }
+    el.classList.remove('hidden');
+    el.onclick = e => { if (e.target === el) el.classList.add('hidden'); };
+    return el;
+  }
+  function openLetter() { letterText ? showLetter(letterText) : askPin(); }
+  function askPin() {
+    const el = letterShell(); let pin = '';
+    el.innerHTML = `<div class="paper pinpad">
+      <button type="button" class="lclose" aria-label="Close">×</button>
+      <p class="lk">31 December · for you</p>
+      <p class="lt">Enter the PIN</p>
+      <div class="pdots" aria-live="polite">${'<i></i>'.repeat(4)}</div>
+      <p class="pmsg"></p>
+      <div class="pkeys">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k => k === '' ? '<span></span>' : `<button type="button" data-p="${k}" aria-label="${k === '⌫' ? 'Delete' : k}">${k}</button>`).join('')}</div></div>`;
+    el.querySelector('.lclose').onclick = () => el.classList.add('hidden');
+    const dots = [...el.querySelectorAll('.pdots i')], msg = el.querySelector('.pmsg'), pad = el.querySelector('.paper');
+    const draw = () => dots.forEach((d, i) => d.classList.toggle('on', i < pin.length));
+    const press = async k => {
+      if (pin.length >= 4 && k !== '⌫') return;
+      if (k === '⌫') pin = pin.slice(0, -1); else pin += k;
+      msg.textContent = ''; draw();
+      if (pin.length === 4) {
+        msg.textContent = 'Opening…';
+        try { letterText = await unseal(pin); showLetter(letterText); }
+        catch (e) { msg.textContent = 'Wrong PIN, try again'; pad.classList.remove('shake'); void pad.offsetWidth; pad.classList.add('shake'); pin = ''; setTimeout(draw, 350); }
+      }
+    };
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => press(b.dataset.p));
+  }
+  function showLetter(L) {
+    const el = letterShell(); let t = 0.6; const step = () => (t += 0.45).toFixed(2);
+    const lines = (arr, cls) => arr.map(l => l ? `<p style="animation-delay:${step()}s">${l}</p>` : '<p class="gap"></p>').join('');
     el.innerHTML = `<div class="paper">
       <button type="button" class="lclose" aria-label="Close the letter">×</button>
       <p class="lk">31 December · for you</p>
       <p class="lt">This is what I feel</p>
-      <div class="poem">${L.lines.map((l, i) => l ? `<p style="animation-delay:${0.6 + i * 0.45}s">${l}</p>` : '<p class="gap"></p>').join('')}</div>
-      <p class="wish" style="animation-delay:${0.8 + L.lines.length * 0.45}s">${L.wish}</p>
-      <p class="from" style="animation-delay:${1.4 + L.lines.length * 0.45}s">— ${L.from}</p></div>`;
-    el.classList.remove('hidden');
-    const close = () => el.classList.add('hidden');
-    el.querySelector('.lclose').onclick = close;
-    el.onclick = e => { if (e.target === el) close(); };
+      <div class="poem">${lines(L.lines)}</div>
+      ${L.body && L.body.length ? `<div class="poem body">${lines(L.body)}</div>` : ''}
+      <p class="wish" style="animation-delay:${step()}s">${L.wish}</p>
+      ${L.from ? `<p class="from" style="animation-delay:${step()}s">— ${L.from}</p>` : ''}</div>`;
+    el.querySelector('.lclose').onclick = () => el.classList.add('hidden');
   }
 
   /* live countdown on the map, updated every second */

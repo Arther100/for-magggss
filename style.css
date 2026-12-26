@@ -152,3 +152,18 @@ label.lbl{display:block;font-size:13px;opacity:.8;margin:8px 0 2px}
 #demo-card{position:fixed;inset:0;z-index:98;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#12101A;color:#fff;text-align:center;padding:30px;font-family:'Space Grotesk',Inter,sans-serif}
 #demo-card h1{margin:0;font-size:58px}
 #demo-card p{margin:0;font:400 20px/1.5 Inter,sans-serif;color:#CFC9E0;max-width:760px}
+
+/* letter PIN pad */
+.pinpad{max-width:340px}
+.pdots{display:flex;justify-content:center;gap:16px;margin:18px 0 6px}
+.pdots i{width:16px;height:16px;border-radius:50%;border:2px solid #A63D4F}
+.pdots i.on{background:#A63D4F}
+.pmsg{min-height:24px;margin:0 0 8px;font-size:15px;color:#A63D4F}
+.pkeys{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}
+.pkeys button{height:60px;border-radius:30px;border:1px solid #D9BFA8;background:#FFF8F0;color:#3A2430;font:600 24px 'Space Grotesk',sans-serif}
+.pkeys button:active{background:#F2D9C6}
+.shake{animation:pshake .35s}
+@keyframes pshake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.poem.body{margin-top:26px;text-align:left}
+.poem.body p{font-family:'Caveat',cursive;font-size:23px;line-height:42px}
+@media (max-width:500px){.poem.body p{font-size:20px;line-height:36px}}
