@@ -171,3 +171,15 @@ label.lbl{display:block;font-size:13px;opacity:.8;margin:8px 0 2px}
 /* multi-line wish at the end of the letter */
 .wish+.wish{margin-top:0}
 .wish.wr{text-align:right;padding-right:6%}
+
+/* ending: heart with five names */
+.wishfan{margin:22px auto 0;max-width:420px}
+.wishfan svg{display:block;width:100%;height:auto;overflow:visible}
+.wishfan text{font-family:'Caveat',cursive;font-weight:700;font-size:27px}
+.wishfan text.fbig{font-size:36px}
+.wishfan .fht{fill:#FFF3EA;font-size:27px}
+.fh{opacity:0;transform-origin:180px 190px;transform-box:view-box;animation:fhIn 1s ease forwards,fhBeat 1.6s ease-in-out 2.5s infinite}
+.fn{opacity:0;animation:inkin 1s ease forwards}
+.fl{stroke:#C9A98A;stroke-width:2;stroke-dasharray:3 5;stroke-linecap:round;opacity:0;animation:inkin 1s ease forwards}
+@keyframes fhIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes fhBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.07)}30%{transform:scale(1)}45%{transform:scale(1.05)}}

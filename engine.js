@@ -149,6 +149,25 @@
     };
     el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => press(b.dataset.p));
   }
+  /* the ending: one "Happy birthday" heart in the middle, pointing to her five names */
+  function wishFan(W, step) {
+    const spots = [[72, 110], [72, 268], [180, 42], [288, 110], [288, 268]];   // left, left, middle, right, right
+    const ends = [[128, 142], [134, 212], [180, 118], [232, 142], [226, 212]];
+    const cols = ['#C2547A', '#C9902E', '#A63D4F', '#7A4FA0', '#D2674A'];
+    const tilt = [-7, 5, 0, 7, -5];
+    const t0 = +step();
+    const names = W.names.map((n, i) => {
+      const [x, y] = spots[i], d = (t0 + 0.9 + i * 0.5).toFixed(2), big = i === 2;
+      return `<line class="fl" x1="${ends[i][0]}" y1="${ends[i][1]}" x2="${x}" y2="${y + (y < 175 ? 14 : -22)}" style="animation-delay:${d}s"/>
+        <g class="fn" style="animation-delay:${d}s"><g transform="translate(${x} ${y}) rotate(${tilt[i]})">
+          <text class="${big ? 'fbig' : ''}" fill="${cols[i]}" text-anchor="middle">${n}</text></g></g>`;
+    }).join('');
+    return `<div class="wishfan"><svg viewBox="0 0 360 320" role="img" aria-label="${W.center}, ${W.names.join(', ')}">
+      ${names}
+      <g class="fh" style="animation-delay:${t0.toFixed(2)}s"><path d="M180 248 C96 196 100 128 148 126 C166 126 177 138 180 147 C183 138 194 126 212 126 C260 128 264 196 180 248Z" fill="#A63D4F"/>
+        <text x="180" y="176" text-anchor="middle" class="fht">${W.center.split(' ')[0]}</text>
+        <text x="180" y="206" text-anchor="middle" class="fht">${W.center.split(' ').slice(1).join(' ')}</text></g></svg></div>`;
+  }
   function showLetter(L) {
     const el = letterShell(); let t = 0.6; const step = () => (t += 0.45).toFixed(2);
     const lines = (arr, gap) => arr.map(l => l ? `<p style="animation-delay:${(t += gap || 0.45).toFixed(2)}s">${l}</p>` : '<p class="gap"></p>').join('');
@@ -158,7 +177,7 @@
       <p class="lt">This is what I feel</p>
       <div class="poem">${lines(L.lines)}</div>
       ${L.body && L.body.length ? `<div class="poem body">${lines(L.body, 0.18)}</div>` : ''}
-      ${(Array.isArray(L.wish) ? L.wish : [L.wish]).map(w => typeof w === 'string' ? { t: w } : w).map(w => `<p class="wish${w.right ? ' wr' : ''}" style="animation-delay:${step()}s">${w.t}</p>`).join('')}
+      ${L.wish && L.wish.center ? wishFan(L.wish, step) : (Array.isArray(L.wish) ? L.wish : [L.wish]).map(w => typeof w === 'string' ? { t: w } : w).map(w => `<p class="wish${w.right ? ' wr' : ''}" style="animation-delay:${step()}s">${w.t}</p>`).join('')}
       ${L.from ? `<p class="from" style="animation-delay:${step()}s">— ${L.from}</p>` : ''}</div>`;
     el.querySelector('.lclose').onclick = () => el.classList.add('hidden');
   }
