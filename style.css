@@ -167,3 +167,7 @@ label.lbl{display:block;font-size:13px;opacity:.8;margin:8px 0 2px}
 .poem.body{margin-top:26px;text-align:left}
 .poem.body p{font-family:'Caveat',cursive;font-size:23px;line-height:42px}
 @media (max-width:500px){.poem.body p{font-size:20px;line-height:36px}}
+
+/* multi-line wish at the end of the letter */
+.wish+.wish{margin-top:0}
+.wish.wr{text-align:right;padding-right:6%}

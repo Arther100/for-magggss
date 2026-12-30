@@ -158,7 +158,7 @@
       <p class="lt">This is what I feel</p>
       <div class="poem">${lines(L.lines)}</div>
       ${L.body && L.body.length ? `<div class="poem body">${lines(L.body, 0.18)}</div>` : ''}
-      <p class="wish" style="animation-delay:${step()}s">${L.wish}</p>
+      ${(Array.isArray(L.wish) ? L.wish : [L.wish]).map(w => typeof w === 'string' ? { t: w } : w).map(w => `<p class="wish${w.right ? ' wr' : ''}" style="animation-delay:${step()}s">${w.t}</p>`).join('')}
       ${L.from ? `<p class="from" style="animation-delay:${step()}s">— ${L.from}</p>` : ''}</div>`;
     el.querySelector('.lclose').onclick = () => el.classList.add('hidden');
   }
