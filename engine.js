@@ -151,13 +151,13 @@
   }
   function showLetter(L) {
     const el = letterShell(); let t = 0.6; const step = () => (t += 0.45).toFixed(2);
-    const lines = (arr, cls) => arr.map(l => l ? `<p style="animation-delay:${step()}s">${l}</p>` : '<p class="gap"></p>').join('');
+    const lines = (arr, gap) => arr.map(l => l ? `<p style="animation-delay:${(t += gap || 0.45).toFixed(2)}s">${l}</p>` : '<p class="gap"></p>').join('');
     el.innerHTML = `<div class="paper">
       <button type="button" class="lclose" aria-label="Close the letter">×</button>
       <p class="lk">31 December · for you</p>
       <p class="lt">This is what I feel</p>
       <div class="poem">${lines(L.lines)}</div>
-      ${L.body && L.body.length ? `<div class="poem body">${lines(L.body)}</div>` : ''}
+      ${L.body && L.body.length ? `<div class="poem body">${lines(L.body, 0.18)}</div>` : ''}
       <p class="wish" style="animation-delay:${step()}s">${L.wish}</p>
       ${L.from ? `<p class="from" style="animation-delay:${step()}s">— ${L.from}</p>` : ''}</div>`;
     el.querySelector('.lclose').onclick = () => el.classList.add('hidden');
